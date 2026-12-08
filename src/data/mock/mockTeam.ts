@@ -59,7 +59,7 @@ export const initialMockTeamMembers: AdminTeamMember[] = [
   },
   {
     "name": "Maimona Bangash",
-    "position": "Legal Advisor",
+    "position": "General Secretary",
     "bio": "Maymona Bangash is a fifth-year law student at Khyber Law College with a strong interest in human rights, youth governance, and public policy. She has experience in tax and regulatory compliance, administrative procedures, and legal advocacy. Actively involved in community and youth-focused initiatives, she is passionate about promoting access to justice, empowering underrepresented voices, and creating positive social change through civic engagement and inclusive leadership.",
     "category": "Core Team",
     "photoUrl": "/assets/team/maymona-bangash.jpg",
@@ -67,7 +67,7 @@ export const initialMockTeamMembers: AdminTeamMember[] = [
     "linkedinUrl": "http://www.linkedin.com/in/maimoona-bangash-28924b283",
     "facebookUrl": "",
     "instagramUrl": "",
-    "displayOrder": 5,
+    "displayOrder": 3,
     "isActive": true,
     "id": "team-1793354254730"
   },
