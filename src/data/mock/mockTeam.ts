@@ -58,7 +58,7 @@ export const initialMockTeamMembers: AdminTeamMember[] = [
     "id": "team-1793354131917"
   },
   {
-    "name": "Maymona Bangash",
+    "name": "Maimona Bangash",
     "position": "Legal Advisor",
     "bio": "Maymona Bangash is a fifth-year law student at Khyber Law College with a strong interest in human rights, youth governance, and public policy. She has experience in tax and regulatory compliance, administrative procedures, and legal advocacy. Actively involved in community and youth-focused initiatives, she is passionate about promoting access to justice, empowering underrepresented voices, and creating positive social change through civic engagement and inclusive leadership.",
     "category": "Core Team",
@@ -196,5 +196,19 @@ export const initialMockTeamMembers: AdminTeamMember[] = [
     "displayOrder": 14,
     "isActive": true,
     "id": "team-1793655569082"
+  },
+  {
+    "name": "Sultan Farooq",
+    "position": "Deputy General Secretary",
+    "bio": "A distinguished Software Engineer, Data Science professional, and Human-Computer Interaction practitioner, holding a BS in Software Engineering and MS in Data Science from IMSciences, Peshawar. Experienced in community leadership, technology initiatives, and social impact, having led university societies and contributed to initiatives including Hult Prize, Google for Universities, and Microsoft communities. Actively engaged in volunteerism, promoting social welfare, minority rights, disability inclusion, and disaster relief. Passionate about human-centered technology, leadership, collaboration, and creating meaningful community impact.",
+    "category": "Core Team",
+    "photoUrl": "/assets/team/sultan-farooq.jpg",
+    "email": "",
+    "linkedinUrl": "https://www.linkedin.com/in/sultanfarooq98/",
+    "facebookUrl": "",
+    "instagramUrl": "",
+    "displayOrder": 4,
+    "isActive": true,
+    "id": "team-1796761307683"
   }
 ];
