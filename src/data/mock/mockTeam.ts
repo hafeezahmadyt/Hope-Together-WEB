@@ -193,22 +193,8 @@ export const initialMockTeamMembers: AdminTeamMember[] = [
     "linkedinUrl": "https://www.linkedin.com/in/sultanfarooq98/",
     "facebookUrl": "",
     "instagramUrl": "",
-    "displayOrder": 4,
-    "isActive": true,
-    "id": "team-1796761307683"
-  },
-  {
-    "name": "Maheen Kamran",
-    "position": "General Secretary",
-    "bio": "Maheen Kamran is a gold medalist in Peace and Conflict Studies from the University of Peshawar, with expertise in conflict resolution, mediation, diplomacy, and peacebuilding. Through internships with ISPR, 11 Corps, the National Youth Leadership Program, and the Institute of Peace and Conflict Studies, she has gained valuable experience in conflict analysis and peacebuilding. As a published researcher in International Relations, she is passionate about promoting peace, social cohesion, and human rights through research and community engagement.",
-    "category": "Core Team",
-    "photoUrl": "/assets/team/maheen-kamran.jpg",
-    "email": "",
-    "linkedinUrl": "",
-    "facebookUrl": "",
-    "instagramUrl": "",
     "displayOrder": 3,
     "isActive": true,
-    "id": "team-1793353960650"
+    "id": "team-1796761307683"
   }
 ];
