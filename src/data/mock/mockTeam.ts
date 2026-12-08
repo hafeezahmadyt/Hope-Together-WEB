@@ -30,20 +30,6 @@ export const initialMockTeamMembers: AdminTeamMember[] = [
     "id": "team-1793353806977"
   },
   {
-    "name": "Maheen Kamran",
-    "position": "General Secretary",
-    "bio": "Maheen Kamran is a gold medalist in Peace and Conflict Studies from the University of Peshawar, with expertise in conflict resolution, mediation, diplomacy, and peacebuilding. Through internships with ISPR, 11 Corps, the National Youth Leadership Program, and the Institute of Peace and Conflict Studies, she has gained valuable experience in conflict analysis and peacebuilding. As a published researcher in International Relations, she is passionate about promoting peace, social cohesion, and human rights through research and community engagement.",
-    "category": "Core Team",
-    "photoUrl": "/assets/team/maheen-kamran.jpg",
-    "email": "",
-    "linkedinUrl": "",
-    "facebookUrl": "",
-    "instagramUrl": "",
-    "displayOrder": 3,
-    "isActive": true,
-    "id": "team-1793353960650"
-  },
-  {
     "name": "Naseem Ur Rehman",
     "position": "Finance Secretary ",
     "bio": "Naseem ur Rehman holds an MA in English from Bacha Khan University and has experience working with CPDI and Individual Land on local government initiatives. He currently serves as a Program Officer at Alkhidmat Foundation. Actively involved in youth advocacy, he is a Youth Member of the United Nations Association of Pakistan (UNAP) and a Co-Opted Member of the District Child Protection Committee under KP-CP&WC. He is committed to promoting child rights, youth participation, and community development.",
@@ -210,5 +196,19 @@ export const initialMockTeamMembers: AdminTeamMember[] = [
     "displayOrder": 4,
     "isActive": true,
     "id": "team-1796761307683"
+  },
+  {
+    "name": "Maheen Kamran",
+    "position": "General Secretary",
+    "bio": "Maheen Kamran is a gold medalist in Peace and Conflict Studies from the University of Peshawar, with expertise in conflict resolution, mediation, diplomacy, and peacebuilding. Through internships with ISPR, 11 Corps, the National Youth Leadership Program, and the Institute of Peace and Conflict Studies, she has gained valuable experience in conflict analysis and peacebuilding. As a published researcher in International Relations, she is passionate about promoting peace, social cohesion, and human rights through research and community engagement.",
+    "category": "Core Team",
+    "photoUrl": "/assets/team/maheen-kamran.jpg",
+    "email": "",
+    "linkedinUrl": "",
+    "facebookUrl": "",
+    "instagramUrl": "",
+    "displayOrder": 3,
+    "isActive": true,
+    "id": "team-1793353960650"
   }
 ];
