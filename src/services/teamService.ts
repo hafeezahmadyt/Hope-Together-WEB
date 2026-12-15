@@ -4,21 +4,51 @@ import { githubSyncService } from './githubSyncService';
 
 const STORAGE_KEY = 'hope_together_cms_team';
 const DATA_VERSION_KEY = 'hope_together_team_version';
+const DELETED_TEAM_KEY = 'hope_together_deleted_team_ids';
 const CURRENT_VERSION = 'v2_official_team';
+
+function getDeletedTeamIds(): Set<string> {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(DELETED_TEAM_KEY) : null;
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return new Set(arr);
+    }
+  } catch {
+    // Ignore
+  }
+  return new Set();
+}
+
+function markTeamMemberAsDeleted(id: string): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const deleted = getDeletedTeamIds();
+      deleted.add(id);
+      localStorage.setItem(DELETED_TEAM_KEY, JSON.stringify(Array.from(deleted)));
+    }
+  } catch {
+    // Ignore
+  }
+}
 
 function getStoredMembers(): AdminTeamMember[] {
   try {
+    const deletedIds = getDeletedTeamIds();
     const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
     if (raw) {
       const parsed: AdminTeamMember[] = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        // Find any official members from repository build missing in stored cache
-        const storedIds = new Set(parsed.map((m) => m.id || m.name));
-        const missingOfficial = initialMockTeamMembers.filter((m) => !storedIds.has(m.id || m.name));
+      if (Array.isArray(parsed)) {
+        const cleaned = parsed.filter((m) => !deletedIds.has(m.id));
+        // Find any official members from repository build missing in stored cache (excluding user-deleted ones)
+        const storedIds = new Set(cleaned.map((m) => m.id || m.name));
+        const missingOfficial = initialMockTeamMembers.filter(
+          (m) => !deletedIds.has(m.id) && !storedIds.has(m.id || m.name)
+        );
 
         // Check if any stored member has missing/outdated photoUrl from official build
-        let needsUpdate = missingOfficial.length > 0;
-        const merged = parsed.map((m) => {
+        let needsUpdate = missingOfficial.length > 0 || cleaned.length !== parsed.length;
+        const merged = cleaned.map((m) => {
           const official = initialMockTeamMembers.find((o) => o.id === m.id || o.name === m.name);
           if (official && (!m.photoUrl || m.photoUrl.startsWith('data:image/') || m.photoUrl !== official.photoUrl)) {
             needsUpdate = true;
@@ -41,13 +71,15 @@ function getStoredMembers(): AdminTeamMember[] {
     // Fallback
   }
 
+  const deletedIds = getDeletedTeamIds();
+  const validInitial = initialMockTeamMembers.filter((m) => !deletedIds.has(m.id));
   if (typeof localStorage !== 'undefined') {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(initialMockTeamMembers));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(validInitial));
       localStorage.setItem(DATA_VERSION_KEY, CURRENT_VERSION);
     } catch {}
   }
-  return initialMockTeamMembers;
+  return validInitial;
 }
 
 function saveStoredMembers(members: AdminTeamMember[]): void {
@@ -156,15 +188,18 @@ export const teamService = {
 
   async deleteTeamMember(id: string): Promise<void> {
     await new Promise((r) => setTimeout(r, 100));
+    markTeamMemberAsDeleted(id);
     const members = getStoredMembers();
     const filtered = members.filter((m) => m.id !== id);
     saveStoredMembers(filtered);
 
     // Auto-commit dataset to GitHub if configured
     if (githubSyncService.isConfigured() && githubSyncService.getSettings().autoSync) {
-      githubSyncService.syncFullTeamToGithub(filtered).catch((err) => {
+      try {
+        await githubSyncService.syncFullTeamToGithub(filtered);
+      } catch (err) {
         console.warn('GitHub auto-sync warning:', err);
-      });
+      }
     }
   },
 
