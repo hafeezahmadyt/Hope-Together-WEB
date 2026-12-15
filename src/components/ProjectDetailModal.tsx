@@ -10,13 +10,11 @@ import {
   Eye,
   EyeOff,
   Image as ImageIcon,
-  DollarSign,
   Users,
   Target,
   Handshake,
 } from 'lucide-react';
 import { AdminProject } from '../types/admin';
-import { StatusBadge } from './admin/StatusBadge';
 
 interface ProjectDetailModalProps {
   project: AdminProject | null;
@@ -77,7 +75,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-blue-50 text-[#1D70B8] border border-blue-200/60 uppercase tracking-wider">
               {project.objective}
             </span>
-            <StatusBadge status={project.status} />
           </div>
           <button
             type="button"
@@ -174,8 +171,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {/* Funding Received Card */}
             <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/80 to-emerald-100/40 border border-emerald-200/70 flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-                <DollarSign className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm font-bold text-sm tracking-wide">
+                PKR
               </div>
               <div>
                 <span className="text-[10px] uppercase tracking-wider text-emerald-800 font-bold block">
