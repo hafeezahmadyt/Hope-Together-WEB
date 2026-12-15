@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Calendar, MapPin, Eye, EyeOff, Edit2, Trash2, Images, DollarSign, Users, FolderKanban } from 'lucide-react';
+import { Calendar, MapPin, Eye, EyeOff, Edit2, Trash2, Images, Users, FolderKanban } from 'lucide-react';
 import { AdminProject } from '../types/admin';
-import { StatusBadge } from './admin/StatusBadge';
 
 interface ProjectCardProps {
   project: AdminProject;
@@ -106,13 +105,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <span>{photos.length} photos</span>
             </div>
           )}
-
-          {/* Status Badge Top-Right (for admin) */}
-          {isAdmin && (
-            <div className="absolute top-3 right-3 shadow-xs">
-              <StatusBadge status={project.status} />
-            </div>
-          )}
         </div>
 
         {/* Content Section */}
@@ -125,13 +117,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Impact & Funding Quick Chips */}
           <div className="grid grid-cols-2 gap-2 mb-3">
             <div className="p-2 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-1.5">
-              <DollarSign className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+              <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-100/80 px-1.5 py-0.5 rounded-md flex-shrink-0">
+                PKR
+              </span>
               <div className="flex flex-col min-w-0">
                 <span className="text-[9px] uppercase tracking-wider text-emerald-800 font-bold leading-tight truncate">
                   Funding
                 </span>
                 <span className="text-xs font-bold text-emerald-950 font-mono truncate">
-                  {project.fundingReceived ? `PKR ${project.fundingReceived}` : 'Funded'}
+                  {project.fundingReceived || 'Funded'}
                 </span>
               </div>
             </div>
