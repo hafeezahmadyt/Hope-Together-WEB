@@ -6,6 +6,7 @@ import { CoreObjectives } from '../components/CoreObjectives';
 import { Partners } from '../components/Partners';
 import { AboutPreview } from '../components/AboutPreview';
 import { TeamPreview } from '../components/TeamPreview';
+import { ProjectsPreview } from '../components/ProjectsPreview';
 import { EventsPreview } from '../components/EventsPreview';
 import { FinalCTA } from '../components/FinalCTA';
 
@@ -25,6 +26,9 @@ export const HomePage: React.FC = () => {
 
       {/* 4. Our Core Objectives */}
       <CoreObjectives />
+
+      {/* 4.5 Our Projects */}
+      <ProjectsPreview />
 
       {/* 5. Our Partners */}
       <Partners />
