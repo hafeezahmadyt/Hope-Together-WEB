@@ -21,5 +21,27 @@ export const initialMockProjects: AdminProject[] = [
     ],
     "status": "Published",
     "id": "proj-1794611855389"
+  },
+  {
+    "title": "Children’s Day Celebration at Zamung Kor Girls’ Orphanage",
+    "slug": "childrens-day-celebration-at-zamung-kor-girls-orphanage",
+    "objective": "Child Rights & Protection",
+    "description": "In celebration of Children’s Day, Hope Together Organization visited Zamung Kor Girls’ Orphanage to spread happiness, promote education, and create memorable experiences for the children.\n\nThrough the collective fundraising efforts of the Hope Together team, stationery supplies were distributed among 90 girls. With the generous support of Parwane Khanum, books were also provided to encourage reading and foster a love for learning.\n\nThe visit featured a variety of interactive games, recreational activities and engaging sessions, creating an atmosphere filled with laughter, excitement and joy.",
+    "location": "Zamung kor Peshawar Pakistan",
+    "startDate": "2026-11-21",
+    "endDate": "2026-11-21",
+    "fundingReceived": "21000",
+    "beneficiariesCount": "90",
+    "donorOrPartner": "Parwane Khanum",
+    "coverImageUrl": "/assets/projects/children-s-day-celebration-at-zamung-kor-girls-orphanage-1.jpg",
+    "images": [
+      "/assets/projects/children-s-day-celebration-at-zamung-kor-girls-orphanage-1.jpg",
+      "/assets/projects/children-s-day-celebration-at-zamung-kor-girls-orphanage-2.jpg",
+      "/assets/projects/children-s-day-celebration-at-zamung-kor-girls-orphanage-3.jpg",
+      "/assets/projects/children-s-day-celebration-at-zamung-kor-girls-orphanage-4.jpg",
+      "/assets/projects/children-s-day-celebration-at-zamung-kor-girls-orphanage-5.jpg"
+    ],
+    "status": "Completed",
+    "id": "proj-1797370479679"
   }
 ];
